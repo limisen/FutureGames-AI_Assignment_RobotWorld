@@ -19,7 +19,7 @@ public class PlayerDamage : MonoBehaviour, IDamageable
     {
         if (hitThisFrame) return;
         Health -= someDamage;
-        Debug.Log("Took " + someDamage + " damage");
+        //Debug.Log("Took " + someDamage + " damage");
         hitThisFrame = true;
     }
     public void Heal(float someHealth)
