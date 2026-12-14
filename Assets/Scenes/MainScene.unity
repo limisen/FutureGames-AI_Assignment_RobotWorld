@@ -1528,7 +1528,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 0
+  m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -5131275872704878434, guid: cf1db3332ff953742abc63ec0b3f1438, type: 3}
 --- !u!1 &25907869 stripped
@@ -1991,7 +1991,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 0
+  m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -5131275872704878434, guid: cf1db3332ff953742abc63ec0b3f1438, type: 3}
 --- !u!1 &33863140 stripped
@@ -6335,7 +6335,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 0
+  m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -5131275872704878434, guid: cf1db3332ff953742abc63ec0b3f1438, type: 3}
 --- !u!1 &80948257
@@ -8266,7 +8266,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 0
+  m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -5131275872704878434, guid: cf1db3332ff953742abc63ec0b3f1438, type: 3}
 --- !u!1 &111634717 stripped
@@ -8514,7 +8514,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 0
+  m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -5131275872704878434, guid: cf1db3332ff953742abc63ec0b3f1438, type: 3}
 --- !u!1 &117875551 stripped
@@ -8546,7 +8546,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 0
+  m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -5131275872704878434, guid: cf1db3332ff953742abc63ec0b3f1438, type: 3}
 --- !u!1001 &118063571
@@ -9735,7 +9735,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 0
+  m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -5131275872704878434, guid: cf1db3332ff953742abc63ec0b3f1438, type: 3}
 --- !u!1001 &141919060
@@ -14617,7 +14617,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 0
+  m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -5131275872704878434, guid: cf1db3332ff953742abc63ec0b3f1438, type: 3}
 --- !u!1001 &207975810
@@ -18672,7 +18672,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 0
+  m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -5131275872704878434, guid: cf1db3332ff953742abc63ec0b3f1438, type: 3}
 --- !u!1001 &257212107
@@ -26506,7 +26506,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 0
+  m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -5131275872704878434, guid: cf1db3332ff953742abc63ec0b3f1438, type: 3}
 --- !u!1001 &347933398
@@ -32040,7 +32040,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 0
+  m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -5131275872704878434, guid: cf1db3332ff953742abc63ec0b3f1438, type: 3}
 --- !u!1 &418711911 stripped
@@ -35994,7 +35994,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 0
+  m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -5131275872704878434, guid: cf1db3332ff953742abc63ec0b3f1438, type: 3}
 --- !u!4 &475182360 stripped
@@ -36625,7 +36625,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 0
+  m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -5131275872704878434, guid: cf1db3332ff953742abc63ec0b3f1438, type: 3}
 --- !u!1001 &480043865
@@ -44769,7 +44769,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 0
+  m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -5131275872704878434, guid: cf1db3332ff953742abc63ec0b3f1438, type: 3}
 --- !u!1001 &575538686
@@ -46084,7 +46084,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 0
+  m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -5131275872704878434, guid: cf1db3332ff953742abc63ec0b3f1438, type: 3}
 --- !u!1 &599472781
@@ -50008,7 +50008,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 0
+  m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -5131275872704878434, guid: cf1db3332ff953742abc63ec0b3f1438, type: 3}
 --- !u!1001 &656913846
@@ -54336,7 +54336,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 0
+  m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -5131275872704878434, guid: cf1db3332ff953742abc63ec0b3f1438, type: 3}
 --- !u!1 &725310262 stripped
@@ -54729,7 +54729,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 0
+  m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -5131275872704878434, guid: cf1db3332ff953742abc63ec0b3f1438, type: 3}
 --- !u!1 &730447569 stripped
@@ -59987,7 +59987,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 0
+  m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -5131275872704878434, guid: cf1db3332ff953742abc63ec0b3f1438, type: 3}
 --- !u!1001 &814644026
@@ -67173,7 +67173,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 0
+  m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -5131275872704878434, guid: cf1db3332ff953742abc63ec0b3f1438, type: 3}
 --- !u!1 &925697792 stripped
@@ -67310,7 +67310,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 0
+  m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -5131275872704878434, guid: cf1db3332ff953742abc63ec0b3f1438, type: 3}
 --- !u!1001 &926936538
@@ -68067,7 +68067,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 0
+  m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -5131275872704878434, guid: cf1db3332ff953742abc63ec0b3f1438, type: 3}
 --- !u!4 &941950185 stripped
@@ -71992,7 +71992,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 0
+  m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -5131275872704878434, guid: cf1db3332ff953742abc63ec0b3f1438, type: 3}
 --- !u!1001 &1008263510
@@ -79105,7 +79105,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 0
+  m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -5131275872704878434, guid: cf1db3332ff953742abc63ec0b3f1438, type: 3}
 --- !u!1001 &1114371404
@@ -79213,7 +79213,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 0
+  m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -5131275872704878434, guid: cf1db3332ff953742abc63ec0b3f1438, type: 3}
 --- !u!1001 &1114902307
@@ -81677,7 +81677,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 0
+  m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -5131275872704878434, guid: cf1db3332ff953742abc63ec0b3f1438, type: 3}
 --- !u!1 &1152334464
@@ -89391,7 +89391,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 0
+  m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -5131275872704878434, guid: cf1db3332ff953742abc63ec0b3f1438, type: 3}
 --- !u!1 &1249737216 stripped
@@ -90514,7 +90514,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 0
+  m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -5131275872704878434, guid: cf1db3332ff953742abc63ec0b3f1438, type: 3}
 --- !u!1 &1265158674 stripped
@@ -94243,7 +94243,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 0
+  m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -5131275872704878434, guid: cf1db3332ff953742abc63ec0b3f1438, type: 3}
 --- !u!1 &1319625842 stripped
@@ -95315,7 +95315,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 0
+  m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -5131275872704878434, guid: cf1db3332ff953742abc63ec0b3f1438, type: 3}
 --- !u!1001 &1335171337
@@ -96853,7 +96853,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 0
+  m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -5131275872704878434, guid: cf1db3332ff953742abc63ec0b3f1438, type: 3}
 --- !u!1 &1351027557 stripped
@@ -96949,7 +96949,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 0
+  m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -5131275872704878434, guid: cf1db3332ff953742abc63ec0b3f1438, type: 3}
 --- !u!1001 &1352935475
@@ -111715,7 +111715,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 0
+  m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -5131275872704878434, guid: cf1db3332ff953742abc63ec0b3f1438, type: 3}
 --- !u!1001 &1547575368
@@ -113910,7 +113910,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 0
+  m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -5131275872704878434, guid: cf1db3332ff953742abc63ec0b3f1438, type: 3}
 --- !u!1 &1575541375 stripped
@@ -123145,7 +123145,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 0
+  m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -5131275872704878434, guid: cf1db3332ff953742abc63ec0b3f1438, type: 3}
 --- !u!1 &1700737630 stripped
@@ -124263,7 +124263,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 0
+  m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -5131275872704878434, guid: cf1db3332ff953742abc63ec0b3f1438, type: 3}
 --- !u!1001 &1714420423
@@ -125598,7 +125598,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 0
+  m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -5131275872704878434, guid: cf1db3332ff953742abc63ec0b3f1438, type: 3}
 --- !u!1001 &1726719299
@@ -127803,7 +127803,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 0
+  m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -5131275872704878434, guid: cf1db3332ff953742abc63ec0b3f1438, type: 3}
 --- !u!1001 &1755992300
@@ -131484,7 +131484,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 0
+  m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -5131275872704878434, guid: cf1db3332ff953742abc63ec0b3f1438, type: 3}
 --- !u!1 &1805644993 stripped
@@ -131516,7 +131516,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 0
+  m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -5131275872704878434, guid: cf1db3332ff953742abc63ec0b3f1438, type: 3}
 --- !u!1 &1805965165 stripped
@@ -131656,7 +131656,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 0
+  m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -5131275872704878434, guid: cf1db3332ff953742abc63ec0b3f1438, type: 3}
 --- !u!4 &1808550289 stripped
@@ -138581,7 +138581,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 0
+  m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -5131275872704878434, guid: cf1db3332ff953742abc63ec0b3f1438, type: 3}
 --- !u!1 &1884955185 stripped
@@ -144062,7 +144062,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 0
+  m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -5131275872704878434, guid: cf1db3332ff953742abc63ec0b3f1438, type: 3}
 --- !u!1001 &1968602333
@@ -145512,7 +145512,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 0
+  m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -5131275872704878434, guid: cf1db3332ff953742abc63ec0b3f1438, type: 3}
 --- !u!1001 &1989399287
@@ -150123,7 +150123,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 0
+  m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -5131275872704878434, guid: cf1db3332ff953742abc63ec0b3f1438, type: 3}
 --- !u!1 &2060886037 stripped
