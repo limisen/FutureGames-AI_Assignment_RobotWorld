@@ -68,6 +68,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9df4eecfa69386447b5d1ecd3e6734b3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyBehavior
+  enemyData: {fileID: 11400000, guid: b0834d9d27faddc42860032f90a303a2, type: 2}
 --- !u!136 &3752926661016651564
 CapsuleCollider:
   m_ObjectHideFlags: 0
