@@ -6,10 +6,17 @@ using UnityEngine;
 public class EnemyBehavior : MonoBehaviour
 {
     EnemyController controller;
+
+    Transform player;
+
+    [SerializeField] private EnemyData enemyData;
+
     private void Awake()
     {
         // controller has the animations + moving + shooting
         controller = GetComponent<EnemyController>();
+
+        player = GameObject.FindGameObjectWithTag("Player").transform;
     }
 
     private void Start()
@@ -17,7 +24,7 @@ public class EnemyBehavior : MonoBehaviour
         controller.InitializeController();
 
         // imagine get path would be replaced with "GetDjikstraPath(player.transform.position);"
-        List<Vector2Int> path = GetPath(new Vector3(14, 0, -14));
+        List<Vector2Int> path = GetPath(player.position);
 
         if (path.Count > 0)
         {
@@ -36,7 +43,7 @@ public class EnemyBehavior : MonoBehaviour
         // Maybe update your statemachine here? ;)
         if (controller.moveBuffer.Count == 0)
         {
-            controller.SetMoveBuffer(GetPath(new Vector3(14, 0, -14)));
+            controller.SetMoveBuffer(GetPath(player.position));
         }
     }
 
@@ -73,26 +80,42 @@ public class EnemyBehavior : MonoBehaviour
         // This current acts as a marker for where i currently am in the algorithm
         Vector2Int current = start;
 
-        for (int i = 0; i < neighbors.Count; i++)
-        {
-            // can step will see if you can actually walk to this tile FROM x to y
-            // if the tile you want to walk to is too far away it won't work
-            // CanStep will also do a IsWalkable check for you.
-            if (controller.CanStep(current, neighbors[i]))
-            {
-                current = neighbors[i];
-                path.Add(current);
-            }
-        }
+        int closestDistance = int.MaxValue;
 
-        // The following code is just filling the path with more tiles going positive in x.
-        // if at any point i reach a tile that i can't step on, i break the for loop.
-        for (int i = 0; i < 100; i++)
+        // While the closest distance is greater than the minimum distance and the path count is less than 10, keep searching for the next tile to add to the path
+        while (closestDistance > enemyData.minDistance && path.Count < 10) // the path count is limited to 10 to prevent infinite loops
         {
-            if (controller.CanStep(current, current + new Vector2Int(1, 0)))
+            // Get the neighbors of the current tile
+            List<Vector2Int> currentNeighbors = controller.GetNeighbors(current);
+            // Filter out the neighbors that are not walkable
+            List<Vector2Int> walkableNeighbors = currentNeighbors.FindAll(n => controller.IsWalkable(n));
+            
+            // If there are no walkable neighbors, break the loop
+            if (walkableNeighbors.Count == 0)
             {
-                current = current + new Vector2Int(1, 0);
-                path.Add(current);
+                break;
+            }
+            
+            // Find the neighbor that is closest to the goal
+            Vector2Int closestNeighbor = walkableNeighbors[0];
+            
+            foreach (Vector2Int neighbor in walkableNeighbors)
+            {
+                int distance = (int)Vector2Int.Distance(neighbor, goal);
+                if (distance < closestDistance)
+                {
+                    closestDistance = distance;
+                    closestNeighbor = neighbor;
+                }
+            }
+            // Add the closest neighbor to the path and set it as the current tile,
+            // so long as that tile isnt the goal tile.
+            // OR too close to the goal tile.
+            // If it is too close, break the loop and return the path as is.
+            if (closestNeighbor != goal && closestDistance >= enemyData.minDistance)
+            {
+                path.Add(closestNeighbor);
+                current = closestNeighbor;
             }
             else
             {
@@ -100,16 +123,15 @@ public class EnemyBehavior : MonoBehaviour
             }
         }
 
-        // You can also try to shoot at a position! like the player >:)
+        // The shoot buffer is not part of the grid positions,
+        // It only lives in world position.
+
         // Adding multiple at the same time means that the enemy will
         // stop moving and shoot until it's shoot buffer is empty
-
-        // Remember! The shoot buffer is not part of the grid positions,
-        // It only lives in world position.
-        controller.AddShootBuffer(transform.position + new Vector3(10, 0, 0));
-        controller.AddShootBuffer(transform.position + new Vector3(-10, 0, 0));
-        controller.AddShootBuffer(transform.position + new Vector3(0, 0, 10));
-        controller.AddShootBuffer(transform.position + new Vector3(0, 0, -10));
+        if (controller.shootBuffer.Count == 0)
+        {
+            controller.AddShootBuffer(player.position);
+        }
 
         return path;
     }
