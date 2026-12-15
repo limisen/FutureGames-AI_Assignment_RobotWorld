@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using System.IO;
 using UnityEngine;
 
 [RequireComponent(typeof(EnemyController))]
@@ -43,6 +42,11 @@ public class EnemyBehavior : MonoBehaviour
         // Maybe update your statemachine here? ;)
         if (controller.moveBuffer.Count == 0)
         {
+            if (controller.shootBuffer.Count == 0)
+            {
+                controller.AddShootBuffer(player.position);
+            }
+
             controller.SetMoveBuffer(GetPath(player.position));
         }
     }
@@ -83,22 +87,23 @@ public class EnemyBehavior : MonoBehaviour
         int closestDistance = int.MaxValue;
 
         // While the closest distance is greater than the minimum distance and the path count is less than 10, keep searching for the next tile to add to the path
+        // Which is the closest tile to the goal, walkable, and not the goal tile itself.
         while (closestDistance > enemyData.minDistance && path.Count < 10) // the path count is limited to 10 to prevent infinite loops
         {
             // Get the neighbors of the current tile
             List<Vector2Int> currentNeighbors = controller.GetNeighbors(current);
             // Filter out the neighbors that are not walkable
             List<Vector2Int> walkableNeighbors = currentNeighbors.FindAll(n => controller.IsWalkable(n));
-            
+
             // If there are no walkable neighbors, break the loop
             if (walkableNeighbors.Count == 0)
             {
                 break;
             }
-            
+
             // Find the neighbor that is closest to the goal
             Vector2Int closestNeighbor = walkableNeighbors[0];
-            
+
             foreach (Vector2Int neighbor in walkableNeighbors)
             {
                 int distance = (int)Vector2Int.Distance(neighbor, goal);
@@ -108,6 +113,7 @@ public class EnemyBehavior : MonoBehaviour
                     closestNeighbor = neighbor;
                 }
             }
+
             // Add the closest neighbor to the path and set it as the current tile,
             // so long as that tile isnt the goal tile.
             // OR too close to the goal tile.
@@ -119,18 +125,8 @@ public class EnemyBehavior : MonoBehaviour
             }
             else
             {
-                break;
+                return path;
             }
-        }
-
-        // The shoot buffer is not part of the grid positions,
-        // It only lives in world position.
-
-        // Adding multiple at the same time means that the enemy will
-        // stop moving and shoot until it's shoot buffer is empty
-        if (controller.shootBuffer.Count == 0)
-        {
-            controller.AddShootBuffer(player.position);
         }
 
         return path;
