@@ -23,8 +23,7 @@ public class EnemyBehavior : MonoBehaviour
     {
         controller.InitializeController();
 
-        // imagine get path would be replaced with "GetDjikstraPath(player.transform.position);"
-        List<Vector2Int> path = GetPath(player.position);
+        List<Vector2Int> path = GetPath(transform.position, player.position);
 
         if (path.Count > 0)
         {
@@ -38,17 +37,22 @@ public class EnemyBehavior : MonoBehaviour
         // This is required to update the controller that moves the enemy and makes it shoot.
         controller.UpdateController();
 
-        //MoveNorth();
-
         // Maybe update your statemachine here? ;)
         if (controller.moveBuffer.Count == 0)
+        //if (controller.moveBuffer.Count == 0)
         {
-            if (controller.shootBuffer.Count == 0)
+            if (controller.shootBuffer.Count == 0 && Vector3.Distance(transform.position, player.position) <= enemyData.shootingRange)
             {
                 controller.AddShootBuffer(player.position);
             }
 
-            controller.SetMoveBuffer(GetPath(player.position));
+
+            controller.SetMoveBuffer(GetPath(transform.position, player.position));
+        }
+        else if (goalDiscrepencyTooBig() && controller.moveBuffer.Count < 10)
+        {
+            controller.moveBuffer.RemoveRange(2, controller.moveBuffer.Count - 2);
+            controller.SetMoveBuffer(GetPath(controller.moveBuffer[1], player.position));
         }
     }
 
@@ -59,10 +63,10 @@ public class EnemyBehavior : MonoBehaviour
         if (controller.CanStep(myCurrent, moveForward)) controller.AppendMoveBuffer(moveForward);
     }
 
-    public List<Vector2Int> GetPath(Vector3 aGoal)
+    public List<Vector2Int> GetPath(Vector3 aStart, Vector3 aGoal)
     {
         // Define start and end positions
-        Vector2Int start = controller.GetPosition(transform.position);
+        Vector2Int start = controller.GetPosition(aStart);
         Vector2Int goal = controller.GetPosition(aGoal);
 
         // Check if a the start and goal points are even walkable
@@ -138,5 +142,14 @@ public class EnemyBehavior : MonoBehaviour
         #endregion
 
         return returnPath;
+    }
+
+    private bool goalDiscrepencyTooBig()
+    {
+        // Get last element in moveBuffer
+        Vector3 goal = controller.moveBuffer[^1];
+
+        // return true or false wether or not the targetGoal pos is too far away from the players actual position
+        return (Vector3.Distance(player.position, goal) >= enemyData.maxDistAwayFromActiveGoal);
     }
 }
