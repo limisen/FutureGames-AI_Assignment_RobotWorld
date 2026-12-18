@@ -86,13 +86,7 @@ public class EnemyBehavior : MonoBehaviour
         // begin the Node discovery loop
         while (unvisitedNodes.Count > 0)
         {
-            currentNode = unvisitedNodes.Dequeue();
-
-            // if the current node is the goal add it to the path then break
-            if (currentNode.positon == goal)
-            {
-                break;
-            }
+            currentNode = unvisitedNodes.DequeuePostSort();
 
             if (visitedNodes.ContainsKey(currentNode.positon))
             {
@@ -119,7 +113,11 @@ public class EnemyBehavior : MonoBehaviour
                 // else skip it
             }
 
-            
+            // if the current node is the goal add it to the path then break
+            if (currentNode.positon == goal)
+            {
+                break;
+            }
         }
 
         #region Build the Path
