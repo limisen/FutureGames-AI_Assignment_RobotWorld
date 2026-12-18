@@ -2,8 +2,8 @@ using UnityEngine;
 
 public class Node
 {
-    // Constructors for the node class
-
+    // Constructors for various ways of initializing a new Node
+    #region Constructors for the node class
     /// <summary>
     /// Initializes a new instance of the <see cref="Node"/> class.
     /// </summary>
@@ -28,11 +28,16 @@ public class Node
     /// <param name="aX">The x-coordinate.</param>
     /// <param name="aY">The y-coordinate.</param>
     /// <param name="aParent">The parent node.</param>
-    /// <param name="aDistanceToGoal">The distance to the goal (player).</param>
-    public Node(int aX, int aY, Node aParent, float aDistanceToGoal) { x = aX; y = aY; parent = aParent; costOfPath = aDistanceToGoal; }
+    /// <param name="aCostOfTraversal"> = nr of nodes taken to get to the goal (player).</param>
+    public Node(int aX, int aY, Node aParent, float aCostOfTraversal) { x = aX; y = aY; parent = aParent; costOfTraversal = aCostOfTraversal; }
+    public Node(Vector2Int aPos, Node aParent, float aCostOfTraversal) { x = aPos.x; y = aPos.y; parent = aParent; costOfTraversal = aCostOfTraversal; }
+    #endregion End of Constructors for the node class
 
-    // Variables for the node class
-    public float costOfPath;
+    // Variables/Properties for the Node class
+    public float costOfTraversal;
+    
     public int x, y;
+    public Vector2Int positon { get { return new Vector2Int(x, y); } }
+
     public Node parent = null;
 }
