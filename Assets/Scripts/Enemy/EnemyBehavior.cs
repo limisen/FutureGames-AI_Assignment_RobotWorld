@@ -86,9 +86,18 @@ public class EnemyBehavior : MonoBehaviour
         // begin the Node discovery loop
         while (unvisitedNodes.Count > 0)
         {
-            currentNode = unvisitedNodes.DequeuePostSort();
+            currentNode = unvisitedNodes.Dequeue();
 
-            if (visitedNodes.ContainsKey(currentNode.positon)) continue;
+            // if the current node is the goal add it to the path then break
+            if (currentNode.positon == goal)
+            {
+                break;
+            }
+
+            if (visitedNodes.ContainsKey(currentNode.positon))
+            {
+                continue;
+            }
 
             visitedNodes.Add(currentNode.positon, currentNode);
 
@@ -101,26 +110,16 @@ public class EnemyBehavior : MonoBehaviour
 
             foreach (Vector2Int neighborPosition in currentNeighborPositions)
             {
-                // Create a node out of the neighborPosition | Define it's parent
-                Node neighborNode = new Node(neighborPosition, currentNode);
-
-                // Set it's cost of traversal
-                neighborNode.costOfTraversal = neighborNode.parent.costOfTraversal + 1;
-
                 // Check if it's already discoverd
                 if (!visitedNodes.ContainsKey(neighborPosition))
                 {
                     //unvisitedNodes.Enqueue(neighborNode);
-                    unvisitedNodes.Enqueue(neighborNode);
+                    unvisitedNodes.Enqueue(new Node(neighborPosition, currentNode, currentNode.costOfTraversal + 1));
                 }
                 // else skip it
             }
 
-            // if the current node is the goal add it to the path then break
-            if (currentNode.positon == goal)
-            {
-                break;
-            }
+            
         }
 
         #region Build the Path
