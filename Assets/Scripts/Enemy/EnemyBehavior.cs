@@ -1,3 +1,4 @@
+using Scripts;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -60,75 +61,85 @@ public class EnemyBehavior : MonoBehaviour
 
     public List<Vector2Int> GetPath(Vector3 aGoal)
     {
-        List<Vector2Int> path = new List<Vector2Int>();
-
-        // In the beginning for your djikstra you might want a start and goal position in gridspace!
-        // GetPosition will return a world pos converted to gridspace
-        // (it will always return the closest tile to the position you gave)
-
+        // Define start and end positions
         Vector2Int start = controller.GetPosition(transform.position);
-
-
         Vector2Int goal = controller.GetPosition(aGoal);
 
-
-        // you can check if a point is even walkable
+        // Check if a the start and goal points are even walkable
         if (!controller.IsWalkable(start) || !controller.IsWalkable(goal))
         {
-            return path;
+            // IF they aren't return a empty path.
+            return new List<Vector2Int>();
         }
 
-        // you can get the 8 neighbors of a tile
-        List<Vector2Int> neighbors = controller.GetNeighbors(start);
+        // Collection of visited Nodes
+        Dictionary<Vector2, Node> visitedNodes = new Dictionary<Vector2, Node>();
+        // Collection of unvisited Nodes
+        PriorityNodeQueue unvisitedNodes = new PriorityNodeQueue();
 
-        // This current acts as a marker for where i currently am in the algorithm
-        Vector2Int current = start;
+        // Define the starting node
+        Node startNode = new Node(start, null, 0);
+        unvisitedNodes.Enqueue(startNode); // Add it to unvisited so we have somewhere to start our search
 
-        int closestDistance = int.MaxValue;
+        Node currentNode = startNode;
 
-        // While the closest distance is greater than the minimum distance and the path count is less than 10, keep searching for the next tile to add to the path
-        // Which is the closest tile to the goal, walkable, and not the goal tile itself.
-        while (closestDistance > enemyData.minDistance && path.Count < 10) // the path count is limited to 10 to prevent infinite loops
+        // begin the Node discovery loop
+        while (unvisitedNodes.Count > 0)
         {
-            // Get the neighbors of the current tile
-            List<Vector2Int> currentNeighbors = controller.GetNeighbors(current);
-            // Filter out the neighbors that are not walkable
-            List<Vector2Int> walkableNeighbors = currentNeighbors.FindAll(n => controller.IsWalkable(n));
+            currentNode = unvisitedNodes.DequeuePostSort();
 
-            // If there are no walkable neighbors, break the loop
-            if (walkableNeighbors.Count == 0)
+            if (visitedNodes.ContainsKey(currentNode.positon)) continue;
+
+            visitedNodes.Add(currentNode.positon, currentNode);
+
+
+            // Get the neighbors of the current Node
+            List<Vector2Int> currentNeighborPositions = controller.GetNeighbors(currentNode.positon);
+            // Filter out the neighbors that are not walkable
+            currentNeighborPositions = currentNeighborPositions.FindAll(n => controller.IsWalkable(n));
+
+
+            foreach (Vector2Int neighborPosition in currentNeighborPositions)
+            {
+                // Create a node out of the neighborPosition | Define it's parent
+                Node neighborNode = new Node(neighborPosition, currentNode);
+
+                // Set it's cost of traversal
+                neighborNode.costOfTraversal = neighborNode.parent.costOfTraversal + 1;
+
+                // Check if it's already discoverd
+                if (!visitedNodes.ContainsKey(neighborPosition))
+                {
+                    //unvisitedNodes.Enqueue(neighborNode);
+                    unvisitedNodes.Enqueue(neighborNode);
+                }
+                // else skip it
+            }
+
+            // if the current node is the goal add it to the path then break
+            if (currentNode.positon == goal)
             {
                 break;
             }
-
-            // Find the neighbor that is closest to the goal
-            Vector2Int closestNeighbor = walkableNeighbors[0];
-
-            foreach (Vector2Int neighbor in walkableNeighbors)
-            {
-                int distance = (int)Vector2Int.Distance(neighbor, goal);
-                if (distance < closestDistance)
-                {
-                    closestDistance = distance;
-                    closestNeighbor = neighbor;
-                }
-            }
-
-            // Add the closest neighbor to the path and set it as the current tile,
-            // so long as that tile isnt the goal tile.
-            // OR too close to the goal tile.
-            // If it is too close, break the loop and return the path as is.
-            if (closestNeighbor != goal && closestDistance >= enemyData.minDistance)
-            {
-                path.Add(closestNeighbor);
-                current = closestNeighbor;
-            }
-            else
-            {
-                return path;
-            }
         }
 
-        return path;
+        #region Build the Path
+
+        // Prepare a list of Vector2Ints so that we can return it.
+        List<Vector2Int> returnPath = new List<Vector2Int>();
+
+        while (currentNode.positon != startNode.positon)
+        {
+            // Re-trace the steps back to the start
+            // Through the nodes parent
+            returnPath.Add(currentNode.positon);
+            currentNode = currentNode.parent;
+        }
+
+        // reverse it, so it's traversable from sourse to goal.
+        returnPath.Reverse();
+        #endregion
+
+        return returnPath;
     }
 }
