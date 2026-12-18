@@ -105,7 +105,7 @@ public class EnemyController : MonoBehaviour, IDamageable
             return false;
         }
 
-        Vector3 from = moveBuffer.Count > 0 ? moveBuffer[moveBuffer.Count - 1] : transform.position;
+        Vector3 from = moveBuffer.Count > 0 ? moveBuffer[^1] : transform.position;
         if (Vector3.Distance(from, map[aPosition].tile.tile_object.transform.position) > MapGrid.MapGridMaxDist)
         {
             Debug.LogError($"POSITION NOT ADDED TO MOVE BUFFER. POSITION TOO FAR AWAY {aPosition}");
